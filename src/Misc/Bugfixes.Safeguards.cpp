@@ -28,7 +28,7 @@ DEFINE_HOOK(0x41088D, AbstractTypeClass_CTOR_IDTooLong, 0x6)
 	GET(const char*, pID, EAX);
 
 	if(strlen(pID) > 24) {
-		Debug::Log("Tried to create a type with ID '%s' which is longer than the maximum length of %u.", pID, 24);
+		Debug::FatalError("Tried to create a type with ID '%s' which is longer than the maximum length of %u.", pID, 24);
 	}
 
 	return 0;
